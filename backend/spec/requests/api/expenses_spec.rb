@@ -46,7 +46,7 @@ RSpec.describe "Api::Expenses", type: :request do
         expect(response).to have_http_status(:created)
         json = JSON.parse(response.body)
         expect(json["description"]).to eq("Team Lunch")
-        expect(json["amount"]).to eq("150.5")
+        expect(json["amount"]).to eq(150.5)
       end
     end
 
@@ -83,6 +83,26 @@ RSpec.describe "Api::Expenses", type: :request do
         }.to change(Expense, :count).by(1)
 
         expect(response).to have_http_status(:created)
+      end
+    end
+
+    context "with a future date" do
+      it "does not create the expense and returns 422" do
+        future_params = {
+          expense: {
+            description: "Future expense",
+            amount: 100.00,
+            category_id: food_category.id,
+            date: Date.current + 1
+          }
+        }
+
+        expect {
+          post "/api/expenses", params: future_params, as: :json
+        }.to change(Expense, :count).by(0)
+
+        expect(response).to have_http_status(:unprocessable_entity)
+        expect(JSON.parse(response.body)["errors"]).to include("Date cannot be in the future")
       end
     end
   end
