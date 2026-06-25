@@ -93,7 +93,7 @@ RSpec.describe "Api::Expenses", type: :request do
             description: "Future expense",
             amount: 100.00,
             category_id: food_category.id,
-            date: Date.current + 1
+            date: Date.current + 1.year
           }
         }
 

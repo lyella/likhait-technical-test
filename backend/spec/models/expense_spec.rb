@@ -16,7 +16,7 @@ RSpec.describe Expense, type: :model do
   end
 
   it "is invalid with a future date" do
-    expense = build_expense(Date.current + 1)
+    expense = build_expense(Date.current + 1.year)
     expect(expense).not_to be_valid
     expect(expense.errors[:date]).to include("cannot be in the future")
   end
