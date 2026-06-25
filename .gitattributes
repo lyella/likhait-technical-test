@@ -1,0 +1,5 @@
+# Normalize line endings to LF on checkout and commit for all text files.
+# Without this, Git's core.autocrlf=true on Windows rewrites shell scripts and
+# Ruby binstubs (backend/bin/*) to CRLF, which breaks their shebang lines inside
+# the Linux Docker containers (e.g. "/usr/bin/env: 'ruby\r': No such file").
+* text=auto eol=lf
