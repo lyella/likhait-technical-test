@@ -21,7 +21,11 @@ module Backend
     # These settings can be overridden in specific environments using the files
     # in config/environments, which are processed later.
     #
-    # config.time_zone = "Central Time (US & Canada)"
+    # Use the application's business timezone so the server's notion of "today"
+    # (e.g. the Expense future-date validation) matches users, rather than the
+    # container's UTC clock. Without this, a user one day ahead of UTC has their
+    # legitimate "today" rejected as a future date.
+    config.time_zone = "Australia/Sydney"
     # config.eager_load_paths << Rails.root.join("extras")
 
     # Only loads a smaller set of middleware suitable for API only apps.
